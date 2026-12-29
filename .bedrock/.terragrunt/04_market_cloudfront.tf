@@ -13,7 +13,7 @@ resource "aws_cloudfront_distribution" "marketplace" {
   }
   http_version        = "http2and3"
   web_acl_id          = data.aws_wafv2_web_acl.bedrock_waf_cloudfront[0].arn
-  retain_on_delete    = true
+  retain_on_delete    = false # disable and delete the distribution on destroy
   enabled             = true
   is_ipv6_enabled     = true
   comment             = "${local.s3_cf_website}.${data.aws_route53_zone.public_lumerin_root.name} Distribution"

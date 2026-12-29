@@ -1,17 +1,17 @@
 
 #Create Switches for Lumerin Marketplace and Indexer / proxy-router-ui  
 
-create_marketplace_s3cf      = true
+create_marketplace_s3cf      = false
 
 ########################################
 # Monitoring Configuration
 ########################################
 monitoring = {
-  create                    = true
-  create_alarms             = true
-  create_dashboards         = true
-  create_synthetics_canary  = true  # Canary only in production
-  notifications_enabled     = true  # Disabled to reduce noise in dev
+  create                    = false
+  create_alarms             = false
+  create_dashboards         = false
+  create_synthetics_canary  = false  # Canary only in production
+  notifications_enabled     = false  # Disabled to reduce noise in dev
   dev_alerts_topic_name     = "titanio-dev-dev-alerts"
   devops_alerts_topic_name  = "titanio-dev-dev-alerts"
   dashboard_period          = 300

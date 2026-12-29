@@ -12,7 +12,7 @@
 # AWS resource IDs are stored here to prevent manual transcription errors in GitHub
 
 resource "aws_secretsmanager_secret" "spot" {
-  count       = (var.create_marketplace_s3cf) ? 1 : 1
+  count       = var.create_marketplace_s3cf ? 1 : 0
   name        = "spot-marketplace-secrets-v3-${substr(var.account_shortname, 8, 3)}"
   description = "Combined secrets for Spot Marketplace services and deployment configuration"
   tags = merge(var.default_tags, var.foundation_tags, {
@@ -21,7 +21,7 @@ resource "aws_secretsmanager_secret" "spot" {
 }
 
 resource "aws_secretsmanager_secret_version" "spot" {
-  count = ( var.create_marketplace_s3cf) ? 1 : 1
+  count = var.create_marketplace_s3cf ? 1 : 0
   # lifecycle {
   #   ignore_changes = [secret_string]
   # }
