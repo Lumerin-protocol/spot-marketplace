@@ -10,9 +10,10 @@
 
 ############ S3 Bucket  for Marketplace Website 
 resource "aws_s3_bucket" "marketplace" {
-  count    = var.create_marketplace_s3cf ? 1 : 0
-  provider = aws.use1
-  bucket   = var.account_lifecycle == "prd" ? "${local.s3_cf_origin}.${data.aws_route53_zone.public_lumerin_root.name}" : "${local.s3_cf_origin}.${data.aws_route53_zone.public_lumerin.name}"
+  count         = var.create_marketplace_s3cf ? 1 : 0
+  provider      = aws.use1
+  bucket        = var.account_lifecycle == "prd" ? "${local.s3_cf_origin}.${data.aws_route53_zone.public_lumerin_root.name}" : "${local.s3_cf_origin}.${data.aws_route53_zone.public_lumerin.name}"
+  force_destroy = true # versioned site bucket; destroy must remove object versions and delete markers
   lifecycle {
     prevent_destroy = false
   }
